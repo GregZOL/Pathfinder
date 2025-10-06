@@ -1,0 +1,23 @@
+/* ===== Questions ===== */
+const QUESTIONS = [
+  { text: "Je retrouve spontan\u00e9ment de l'\u00e9nergie en animant des r\u00e9unions ou ateliers collectifs.", axis: "EI", dir: +1 },
+  { text: "Je pr\u00e9f\u00e8re disposer d'un temps de r\u00e9flexion individuelle avant de partager mes analyses.", axis: "EI", dir: -1 },
+  { text: "Je clarifie facilement mes id\u00e9es en les exprimant \u00e0 voix haute devant l'\u00e9quipe.", axis: "EI", dir: +1 },
+  { text: "Je formule souvent mes propositions par \u00e9crit avant d'en discuter avec le collectif.", axis: "EI", dir: -1 },
+  { text: "Pour avancer sur un dossier, j'organise volontiers des s\u00e9ances de travail collaboratives.", axis: "EI", dir: +1 },
+  { text: "Je fonde mes d\u00e9cisions sur des donn\u00e9es v\u00e9rifiables et des faits concrets.", axis: "SN", dir: +1 },
+  { text: "Je d\u00e9tecte rapidement des sch\u00e9mas ou symboles qui d\u00e9passent les informations imm\u00e9diates.", axis: "SN", dir: -1 },
+  { text: "Je suis \u00e0 l'aise avec les proc\u00e9dures d\u00e9taill\u00e9es et les plans \u00e9tape par \u00e9tape.", axis: "SN", dir: +1 },
+  { text: "Je me projette facilement dans des sc\u00e9narios futurs pour orienter mes choix.", axis: "SN", dir: -1 },
+  { text: "Lorsque j'\u00e9value une solution, j'examine d'abord ses caract\u00e9ristiques techniques et op\u00e9rationnelles.", axis: "SN", dir: +1 },
+  { text: "Je privil\u00e9gie des crit\u00e8res logiques m\u00eame si la conclusion est exigeante pour les int\u00e9ress\u00e9s.", axis: "TF", dir: +1 },
+  { text: "Je veille \u00e0 pr\u00e9server l'harmonie relationnelle lorsque je formule un retour.", axis: "TF", dir: -1 },
+  { text: "Face \u00e0 un d\u00e9saccord, je recherche des indicateurs mesurables pour comparer les options.", axis: "TF", dir: +1 },
+  { text: "J'int\u00e8gre syst\u00e9matiquement l'exp\u00e9rience des parties prenantes dans mes d\u00e9cisions.", axis: "TF", dir: -1 },
+  { text: "Il m'est difficile de partager un feedback sans proposer un accompagnement personnalis\u00e9.", axis: "TF", dir: -1 },
+  { text: "Je structure mes objectifs avec un calendrier pr\u00e9cis et des \u00e9tapes de validation.", axis: "JP", dir: +1 },
+  { text: "Je laisse une place importante aux opportunit\u00e9s de derni\u00e8re minute dans mes projets.", axis: "JP", dir: -1 },
+  { text: "Je me sens rassur\u00e9\u00b7e lorsque les r\u00f4les et \u00e9ch\u00e9ances sont clairement d\u00e9finis.", axis: "JP", dir: +1 },
+  { text: "Je conserve volontiers plusieurs options ouvertes avant de prendre un engagement final.", axis: "JP", dir: -1 },
+  { text: "Je pr\u00e9f\u00e8re trancher rapidement afin de donner de la visibilit\u00e9 \u00e0 l'\u00e9quipe.", axis: "JP", dir: +1 },
+];

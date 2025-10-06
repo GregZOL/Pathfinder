@@ -1,0 +1,40 @@
+architecture
+
+mock-linkedin/
+├─ requirements.txt
+├─ dictionaries.py                # tous les gros dictionnaires (inclut SKILLS_BY_INDUSTRY)
+├─ config.py                      # paramètres ajustables
+├─ utils/
+│  ├─ __init__.py
+│  ├─ core.py                     # slug, dates, tirage pondéré, villes FR
+│  └─ bridges.py                  # “bridges” dérivés depuis les dictionnaires
+├─ parts/
+│  ├─ __init__.py
+│  ├─ education.py                # build_education
+│  ├─ experiences.py              # build_experiences
+│  ├─ emails.py                   # make_email
+│  ├─ skills.py                   # pick_skills
+│  ├─ certifications.py           # pick_certifications
+│  ├─ languages.py                # pick_languages
+│  └─ projects.py                 # sample_projects, render_project, level_from_months
+└─ generator.py                   # orchestration + export CSV + CLI
+└─ assemble.py
+
+-------------------------------------------------------------------------------------------------
+requirements
+
+python>=3.10
+# stdlib only
+
+
+-------------------------------------------------------------------------------------------------
+Installer & lancer
+
+mkdir -p mock-linkedin && cd mock-linkedin
+# crée les fichiers/folders comme ci-dessus et colle le code
+
+python3 -m venv .venv
+source .venv/bin/activate  # Windows: .\.venv\Scripts\activate
+pip install -r requirements.txt
+
+python3 generator.py -n 200 --seed 42 --out ./out

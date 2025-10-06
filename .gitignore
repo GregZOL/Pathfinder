@@ -1,0 +1,6 @@
+# Ignorer les fichiers temporaires classiques
+*.pyc
+__pycache__/
+
+# Ignorer les sorties du generateur
+Back-end/generateur_output/

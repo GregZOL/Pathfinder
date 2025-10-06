@@ -1,0 +1,411 @@
+<!-- 
+  === STRUCTURE MULTI‑PAGES (plus lisible) ===
+  Crée ces fichiers et dossiers :
+
+  /index.html        → Page d’accueil (intro)
+  /quiz.html         → Page questionnaire
+  /result.html       → Page résultat
+  /assets/styles.css → Styles partagés
+  /assets/common.js  → Constantes & utilitaires partagés
+  /assets/quiz.js    → Logique du questionnaire
+  /assets/result.js  → Affichage du résultat
+
+  Ouvre index.html dans le navigateur. Les pages se lient entre elles via <a>.
+  Les données (résultat + historique) sont stockées en localStorage.
+-->
+
+
+<!-- ========================= assets/styles.css ========================= -->
+/* ====== Variables & Reset ====== */
+:root{
+  --bg:#0f172a; --text:#e5e7eb; --muted:#9ca3af; --accent:#6366f1; --accent-2:#22c55e; --card:#1f2937; --border:#ffffff1a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 10% -10%, #1d1f4a55, transparent),radial-gradient(1000px 600px at 110% 10%, #0b3a2a55, transparent),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica Neue,Arial,Apple Color Emoji,Segoe UI Emoji}
+
+/* ====== Layout ====== */
+.container{max-width:960px;margin:40px auto;padding:16px}
+header{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:24px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 10px 30px #00000055}
+.nav a{color:#c4c7ff;margin-left:12px;text-decoration:none}
+.nav a:hover{text-decoration:underline}
+
+h1{font-weight:800;font-size:clamp(22px,5vw,36px);margin:0}
+.lead{color:var(--muted);max-width:70ch}
+
+.card{background:linear-gradient(180deg,#0b1020cc,#0b1020aa),linear-gradient(0deg,#ffffff05,#ffffff05);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:0 12px 40px #00000050}
+.footer{margin-top:40px;color:#9aa3b2;font-size:12px;text-align:center}
+
+/* Buttons */
+.btn{appearance:none;border:none;cursor:pointer;border-radius:14px;padding:12px 18px;font-weight:700}
+.btn.primary{background:var(--accent);color:white}
+.btn.secondary{background:#ffffff10;color:var(--text);border:1px solid #ffffff20}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+
+/* Utilities */
+.progress{height:10px;background:#ffffff10;border-radius:999px;overflow:hidden}
+.progress > div{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .3s ease}
+.grid{display:grid;gap:16px}
+.hidden{display:none}
+.flex{display:flex}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-12{gap:12px}.mt-16{margin-top:16px}.mb-16{margin-bottom:16px}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#ffffff10;border:1px solid #ffffff22}
+.result-chip{display:inline-flex;gap:8px;align-items:center;background:#ffffff12;border:1px solid #ffffff1f;padding:8px 12px;border-radius:999px}
+.question{background:var(--card);border:1px solid var(--border);padding:16px;border-radius:16px}
+.question__title{margin:0 0 8px 0;font-size:16px}
+.scale{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.scale label{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.scale input{accent-color:var(--accent)}
+
+
+<!-- ========================= assets/common.js ========================= -->
+// Clés de stockage
+export const STORAGE_KEYS = {
+  history: 'personality_history_v1',
+  latest:  'personality_result_latest_v1',
+};
+
+// Questions (12), axes et libellés partagés
+export const QUESTIONS = [
+  { text:"Je me sens énergisé·e par les échanges sociaux prolongés.", axis:"EI", dir:+1 },
+  { text:"Je préfère réfléchir longuement seul·e avant d'agir.", axis:"EI", dir:-1 },
+  { text:"Je fais confiance aux faits concrets plutôt qu'aux impressions.", axis:"SN", dir:+1 },
+  { text:"J'aime chercher des motifs et lire entre les lignes.", axis:"SN", dir:-1 },
+  { text:"Je privilégie la logique même si cela blesse parfois.", axis:"TF", dir:+1 },
+  { text:"Je prends en compte l'impact émotionnel sur les autres.", axis:"TF", dir:-1 },
+  { text:"J'aime planifier et détester les imprévus.", axis:"JP", dir:+1 },
+  { text:"Je reste flexible et décide au dernier moment.", axis:"JP", dir:-1 },
+  { text:"Dans un groupe, je parle spontanément sans préparer.", axis:"EI", dir:+1 },
+  { text:"Je remarque d'abord les détails concrets d'une situation.", axis:"SN", dir:+1 },
+  { text:"Je tranche en me basant sur des critères objectifs.", axis:"TF", dir:+1 },
+  { text:"Je préfère garder mes options ouvertes.", axis:"JP", dir:-1 },
+];
+
+export const AXES = ["EI","SN","TF","JP"];
+export const FRIENDLY = {
+  ENFJ:"Coordinateur·rice inspirant·e", ENFP:"Explorateur·rice empathique",
+  ENTJ:"Stratège directif·ve", ENTP:"Innovateur·rice joueur·se",
+  ESFJ:"Allié·e attentionné·e", ESFP:"Animateur·rice spontané·e",
+  ESTJ:"Organisateur·rice efficace", ESTP:"Opportuniste pragmatique",
+  INFJ:"Conseiller·ère visionnaire", INFP:"Idéaliste créatif·ve",
+  INTJ:"Architecte indépendant·e", INTP:"Analyste curieux·se",
+  ISFJ:"Gardien·ne dévoué·e", ISFP:"Artisan·e discret·e",
+  ISTJ:"Réalisateur·rice fiable", ISTP:"Bricoleur·euse adaptable"
+};
+
+// Helpers DOM simples
+export const $ = (sel, root=document) => root.querySelector(sel);
+export const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+// Calcul des scores + type
+export function computeResultFrom(formValues){
+  const scores = { EI:0, SN:0, TF:0, JP:0 };
+  QUESTIONS.forEach((q, i)=>{
+    const val = Number(formValues[`q${i}`] ?? 0);
+    const centered = (val - 3); // 1..5 -> -2..+2
+    scores[q.axis] += centered * q.dir;
+  });
+  const letters = [
+    scores.EI >= 0 ? 'E' : 'I',
+    scores.SN >= 0 ? 'S' : 'N',
+    scores.TF >= 0 ? 'T' : 'F',
+    scores.JP >= 0 ? 'J' : 'P',
+  ];
+  return { type: letters.join(''), scores };
+}
+
+export function typeDescription(type, scores){
+  const name = FRIENDLY[type] || 'Profil personnalisé';
+  const axes = AXES.map(ax=>`${ax}: ${scores[ax] >= 0 ? '+' : ''}${scores[ax]}`).join(' · ');
+  return `<strong>${type}</strong> — ${name}. Axes: ${axes}`;
+}
+
+export function saveHistory(entry){
+  const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]');
+  list.unshift({ ...entry, date:new Date().toISOString() });
+  localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(list.slice(0,20)));
+}
+
+export function readLatest(){
+  const raw = localStorage.getItem(STORAGE_KEYS.latest);
+  return raw ? JSON.parse(raw) : null;
+}
+
+
+<!-- ========================= assets/quiz.js ========================= -->
+import { $, $$, QUESTIONS, computeResultFrom, STORAGE_KEYS } from './common.js';
+
+function renderQuestions(){
+  const form = $("#form");
+  form.innerHTML = '';
+  QUESTIONS.forEach((q, i)=>{
+    const id = `q${i}`;
+    const field = document.createElement('fieldset');
+    field.className = 'question';
+    field.innerHTML = `
+      <legend class="sr-only">Question ${i+1}</legend>
+      <h3 class="question__title">${i+1}. ${q.text}</h3>
+      <div class="scale" role="radiogroup" aria-labelledby="${id}-label">
+        ${[1,2,3,4,5].map(v=>`
+          <label>
+            <input type="radio" name="${id}" value="${v}" required>
+            <span>${v}</span>
+          </label>
+        `).join('')}
+      </div>
+    `;
+    form.appendChild(field);
+  });
+}
+
+function updateProgress(){
+  const answered = $$('input[type="radio"]:checked').length;
+  const total = QUESTIONS.length;
+  const pct = Math.round(answered/total*100);
+  $('#bar').style.width = pct + '%';
+  $('#pct').textContent = pct + '%';
+  $('#btnSubmit').disabled = answered !== total;
+}
+
+function gatherFormValues(){
+  const data = new FormData($('#form'));
+  const values = {};
+  for (const [k,v] of data.entries()) values[k]=Number(v);
+  return values;
+}
+
+function onSubmit(e){
+  e.preventDefault();
+  const { type, scores } = computeResultFrom(gatherFormValues());
+  const latest = { type, scores };
+  localStorage.setItem(STORAGE_KEYS.latest, JSON.stringify(latest));
+  // Redirection vers la page résultat
+  window.location.href = 'result.html';
+}
+
+// Init
+renderQuestions();
+updateProgress();
+
+document.addEventListener('change', (e)=>{
+  if(e.target.matches('input[type="radio"]')) updateProgress();
+});
+$('#btnReset').addEventListener('click', ()=>{
+  $$('#form input[type="radio"]').forEach(i=> i.checked = false);
+  updateProgress();
+});
+$('#btnSubmit').addEventListener('click', onSubmit);
+
+
+<!-- ========================= assets/result.js ========================= -->
+import { $, AXES, FRIENDLY, typeDescription, readLatest, saveHistory } from './common.js';
+
+function renderFacets(scores){
+  const wrap = $('#facet');
+  wrap.innerHTML = '';
+  const items = [
+    { key:'EI', left:'Introversion (I)', right:'Extraversion (E)' },
+    { key:'SN', left:'Intuition (N)', right:'Sensation (S)' },
+    { key:'TF', left:'Sentiment (F)', right:'Pensée (T)' },
+    { key:'JP', left:'Perception (P)', right:'Jugement (J)' },
+  ];
+  const total = 8;
+  items.forEach(({key,left,right})=>{
+    const s = Math.max(-total, Math.min(total, scores[key]));
+    const pct = Math.round((s + total) / (2*total) * 100);
+    const row = document.createElement('div');
+    row.className = 'mt-16';
+    row.innerHTML = `
+      <div class="flex justify-between" style="font-size:12px;color:var(--muted)">
+        <span>${left}</span><span>${right}</span>
+      </div>
+      <div class="progress"><div style="width:${pct}%"></div></div>
+    `;
+    wrap.appendChild(row);
+  });
+}
+
+function loadAndRender(){
+  const latest = readLatest();
+  if(!latest){
+    // Pas de résultat → retour au questionnaire
+    window.location.replace('quiz.html');
+    return;
+  }
+  const { type, scores } = latest;
+  $('#typeLine').innerHTML = `<span class="pill">${type}</span> <span>${FRIENDLY[type] || ''}</span>`;
+  $('#desc').innerHTML = typeDescription(type, scores);
+  renderFacets(scores);
+}
+
+$('#btnAgain').addEventListener('click', ()=>{
+  window.location.href = 'quiz.html';
+});
+
+$('#btnSave').addEventListener('click', ()=>{
+  const type = ($('#typeLine').textContent.match(/[EI][SN][TF][JP]/)||[])[0] || '----';
+  const name = prompt('Entrez votre prénom (facultatif) :', '') || '';
+  saveHistory({ type, name });
+  alert('Enregistré dans l\'historique de cet appareil.');
+  renderHistory();
+});
+
+function renderHistory(){
+  const ul = $('#history');
+  ul.innerHTML = '';
+  const list = JSON.parse(localStorage.getItem('personality_history_v1')||'[]');
+  list.forEach(item=>{
+    const li = document.createElement('li');
+    const date = new Date(item.date).toLocaleString('fr-FR');
+    li.innerHTML = `<span class="pill">${item.type}</span> — ${item.name || 'Anonyme'} · <span style="color:var(--muted)">${date}</span>`;
+    ul.appendChild(li);
+  });
+}
+
+loadAndRender();
+renderHistory();
+
+
+<!-- ========================= index.html ========================= -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test de personnalité — Accueil</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Test de personnalité — Démo pédagogique</h1>
+          <p class="lead">Mini‑site éducatif : questionnaire en 3 pages, résultats et historique local.</p>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="quiz.html">Questionnaire</a>
+        <a href="result.html">Résultat</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <h2>Bienvenue 👋</h2>
+      <p>Ce site propose un questionnaire simple (E/I, S/N, T/F, J/P). Répondez, puis consultez votre type et des jauges par axe. Le tout fonctionne **sans serveur** grâce au stockage local de votre navigateur.</p>
+      <ol>
+        <li>Allez sur <strong>Questionnaire</strong>.</li>
+        <li>Répondez à 12 affirmations (1→5).</li>
+        <li>Vous serez redirigé vers <strong>Résultat</strong>.</li>
+      </ol>
+      <a class="btn primary" href="quiz.html">Commencer</a>
+    </section>
+
+    <p class="footer">Fait avec ❤️ en HTML/CSS/JS. Contenu original — ne copiez pas d'autres sites.</p>
+  </div>
+</body>
+</html>
+
+
+<!-- ========================= quiz.html ========================= -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test de personnalité — Questionnaire</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Questionnaire</h1>
+          <p class="lead">12 affirmations — répondez de 1 (pas d'accord) à 5 (tout à fait d'accord).</p>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="quiz.html">Questionnaire</a>
+        <a href="result.html">Résultat</a>
+      </nav>
+    </header>
+
+    <section class="card mb-16">
+      <div class="flex items-center justify-between gap-12">
+        <strong>Progression</strong>
+        <div class="progress" style="flex:1 1 300px"><div id="bar"></div></div>
+        <span id="pct" aria-live="polite">0%</span>
+      </div>
+    </section>
+
+    <form id="form" class="grid" novalidate></form>
+
+    <div class="flex gap-12 mt-16" style="justify-content:flex-end">
+      <button id="btnReset" type="button" class="btn secondary">Réinitialiser</button>
+      <button id="btnSubmit" type="submit" class="btn primary" form="form" disabled>Voir mon résultat</button>
+    </div>
+
+    <p class="footer">Vos réponses restent sur cet appareil.</p>
+  </div>
+
+  <!-- ES Modules -->
+  <script type="module" src="assets/quiz.js"></script>
+</body>
+</html>
+
+
+<!-- ========================= result.html ========================= -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test de personnalité — Résultat</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Résultat</h1>
+          <p class="lead">Type à 4 lettres et jauges détaillées par axe.</p>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="quiz.html">Questionnaire</a>
+        <a href="result.html">Résultat</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <h2>Votre résultat</h2>
+      <p id="typeLine" class="result-chip" aria-live="polite">—</p>
+      <p id="desc"></p>
+      <div id="facet" class="mt-16"></div>
+      <div class="flex gap-12 mt-16" style="flex-wrap:wrap">
+        <a class="btn secondary" href="quiz.html">Recommencer</a>
+        <button id="btnSave" class="btn primary" type="button" title="Enregistrer sur cet appareil">Enregistrer</button>
+      </div>
+    </section>
+
+    <section class="card mt-16">
+      <h3>Historique sur cet appareil</h3>
+      <ul id="history" style="margin:0;padding-left:18px"></ul>
+    </section>
+
+    <p class="footer">Vous pouvez effacer l'historique via les paramètres du navigateur.</p>
+  </div>
+
+  <!-- ES Modules -->
+  <script type="module" src="assets/result.js"></script>
+</body>
+</html>
