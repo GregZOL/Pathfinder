@@ -226,7 +226,6 @@ def generate(
                 "relocated_after_studies": int(veut_relocation),  # 0/1 pour CSV
                 "mbti_type": profil_mbti["mbti_type"],
                 "mbti_label": profil_mbti["mbti_label"],
-                "mbti_description": profil_mbti["mbti_description"],
             }
         )
 
@@ -379,7 +378,6 @@ def generate(
                 "relocated_after_studies": fiche["relocated_after_studies"],
                 "mbti_type": fiche["mbti_type"],
                 "mbti_label": fiche["mbti_label"],
-                "mbti_description": fiche["mbti_description"],
                 "education_detail": formater_educations(resume_educ),
                 "experience_detail": formater_experiences(resume_exp),
                 "skills": "|".join(sorted(competences_par_personne[identifiant])),
