@@ -45,7 +45,8 @@ body {
 
 body {
   min-height: 100vh;
-  background: #FAFAFA;
+  /* Léger dégradé d'orange clair (remplace le fond blanc) */
+  background: linear-gradient(180deg, #FFF7F0 0%, #FFEDE3 100%);
   color: var(--text-primary);
   font-family: var(--font-body);
   line-height: 1.6;
