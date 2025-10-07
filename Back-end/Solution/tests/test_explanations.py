@@ -1,5 +1,5 @@
-from Solution.app.services.explanation_service import ExplanationService
-from Solution.app.schemas.analysis_outputs import Match, FeatureContribution, RecommendedCareer
+from app.services.explanation_service import ExplanationService
+from app.schemas.analysis_outputs import Match, FeatureContribution, RecommendedCareer
 
 
 def test_explanations_basic():
@@ -16,4 +16,3 @@ def test_explanations_basic():
     out = svc.build_from_matches(matches, recos)
     assert out["similarities"]
     assert out["recommendations"]
-

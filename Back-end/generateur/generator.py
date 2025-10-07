@@ -124,6 +124,8 @@ def generate(
     nombre_profils: int = NOMBRE_PAR_DEFAUT,
     graine_aleatoire: int = GRAINE_DEFAUT,
     dossier_sortie: str = DOSSIER_SORTIE_PAR_DEFAUT,
+    *,
+    min_exp_months: int = None,
 ):
     """Fabrique N profils et retourne les chemins des CSV générés.
 
@@ -142,6 +144,10 @@ def generate(
     lignes_certifications = []
     lignes_langues = []
     lignes_projets = []
+
+    # min_experience_months (int): cible d'expérience cumulée; défaut config MIN_TOTAL_EXPERIENCE_MONTHS
+    from config import MIN_TOTAL_EXPERIENCE_MONTHS as CFG_MIN_EXP
+    min_experience_months = int(min_exp_months or CFG_MIN_EXP)
 
     for identifiant in range(1, nombre_profils + 1):
         # 1) Identité de base
@@ -187,6 +193,7 @@ def generate(
             home_country=pays_reference,
             mobility_level=degre_mobilite,
             relocate=veut_relocation,
+            min_total_experience_months=min_experience_months,
         )
         experiences.extend(parcours_experiences)
 
@@ -404,6 +411,70 @@ def generate(
         list(combined_rows[0].keys()) if combined_rows else [],
     )
 
+    # Export JSONL aligné au schéma LinkedInProfileIn (Solution)
+    import json
+    jsonl_path = dossier_sortie_path / "profiles.jsonl"
+    with jsonl_path.open("w", encoding="utf-8") as jf:
+        # Indexer les lignes par personne pour rassembler les éléments
+        skills_by_pid = defaultdict(list)
+        for l in lignes_competences:
+            skills_by_pid[l["person_id"]].append(l["skill"])
+
+        langs_by_pid = defaultdict(list)
+        for l in lignes_langues:
+            langs_by_pid[l["person_id"]].append({"language": l["language"], "level": l["level"]})
+
+        edu_by_pid = defaultdict(list)
+        for e in formations:
+            edu_by_pid[e["person_id"]].append({
+                "school": e["school"],
+                "degree": e["degree"],
+                "degree_type": e.get("degree_type", ""),
+                "start_date": e["start_date"],
+                "end_date": e["end_date"],
+                "city": e["city"],
+                "region": e.get("region", ""),
+                "country": e["country"],
+            })
+
+        exp_by_pid = defaultdict(list)
+        for e in experiences:
+            # description synthétique
+            desc = f"{e['title']} @ {e['company']} — {e['city']}, {e['country']} ({e['duration_months']} mois)"
+            exp_by_pid[e["person_id"]].append({
+                "company": e["company"],
+                "title": e["title"],
+                "industry": e.get("industry", ""),
+                "start_date": e["start_date"],
+                "end_date": e["end_date"],
+                "role_type": e.get("role_type", ""),
+                "city": e["city"],
+                "region": e.get("region", ""),
+                "country": e["country"],
+                "duration_months": int(e.get("duration_months", 0) or 0),
+                "description": desc,
+            })
+
+        for fiche in personnes:
+            pid = fiche["person_id"]
+            industries = [fiche["industry"]]
+            # Optionnel: dédupliquer si expériences ont d'autres industries
+            industries = sorted(list({*industries, *(e.get("industry", "") for e in exp_by_pid.get(pid, []))} - {""}))
+
+            obj = {
+                "profile_id": str(pid),
+                "headline": fiche.get("headline", ""),
+                "summary": None,
+                "experiences": exp_by_pid.get(pid, []),
+                "skills": sorted(set(skills_by_pid.get(pid, []))),
+                "education": edu_by_pid.get(pid, []),
+                "industries": industries,
+                "languages": langs_by_pid.get(pid, []),
+                "location_region": fiche.get("region", ""),
+            }
+            jf.write(json.dumps(obj, ensure_ascii=False) + "\n")
+    resultats["profiles_jsonl"] = str(jsonl_path)
+
     return resultats
 
 
@@ -416,6 +487,7 @@ if __name__ == "__main__":
     parser.add_argument("-n", "--num", type=int, default=NOMBRE_PAR_DEFAUT)
     parser.add_argument("--seed", type=int, default=GRAINE_DEFAUT)
     parser.add_argument("--out", type=str, default=DOSSIER_SORTIE_PAR_DEFAUT)
+    parser.add_argument("--min-exp-months", type=int, default=None, help="Cible de mois d'expérience cumulés (ex: 24 pour early-career)")
 
     arguments = parser.parse_args()
 
@@ -424,7 +496,7 @@ if __name__ == "__main__":
         nombre_profils=arguments.num,
         graine_aleatoire=arguments.seed,
         dossier_sortie=arguments.out,
+        min_exp_months=arguments.min_exp_months,
     )
 
     print(json.dumps(chemins, ensure_ascii=False))
-

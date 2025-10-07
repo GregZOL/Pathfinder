@@ -1,6 +1,6 @@
-from Solution.app.services.pathway_service import PathwayService
-from Solution.app.schemas.analysis_inputs import UserProfileIn
-from Solution.app.schemas.analysis_outputs import Match, FeatureContribution, RecommendedCareer
+from app.services.pathway_service import PathwayService
+from app.schemas.analysis_inputs import UserProfileIn
+from app.schemas.analysis_outputs import Match, FeatureContribution, RecommendedCareer
 
 
 def test_pathway_contains_steps():
@@ -17,4 +17,3 @@ def test_pathway_contains_steps():
     recos = [RecommendedCareer(title="Dev", industry="Tech", score=0.8, reasons=["bonne affinité"])]
     p = svc.build(user, matches, recos)
     assert len(p.steps) >= 2
-

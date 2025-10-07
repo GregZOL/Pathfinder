@@ -1,4 +1,4 @@
-from Solution.app.services.similarity_service import SimilarityService
+from app.services.similarity_service import SimilarityService
 
 
 def test_weights_normalization():
@@ -14,4 +14,3 @@ def test_combine_scores():
     s = svc.combine(per_view, weights)
     assert 0.0 <= s <= 1.0
     assert s > 0.5
-

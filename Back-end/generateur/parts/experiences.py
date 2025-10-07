@@ -57,6 +57,8 @@ def build_experiences(
     home_country: str,
     mobility_level: float = 0.3,
     relocate: bool = False,
+    *,
+    min_total_experience_months: int = MIN_TOTAL_EXPERIENCE_MONTHS,
 ) -> List[Dict]:
     """Assemble un parcours professionnel cohérent."""
 
@@ -70,7 +72,7 @@ def build_experiences(
 
     localisation_courante: Optional[Tuple[str, str, str]] = None
 
-    while total_acquis < MIN_TOTAL_EXPERIENCE_MONTHS:
+    while total_acquis < min_total_experience_months:
         if not parcours:
             pays_cible = home_country
             if relocate and pays_possibles:
@@ -106,7 +108,7 @@ def build_experiences(
         date_fin = add_months(date_debut, duree)
 
         encore_ouvert = (
-            total_acquis + duree >= MIN_TOTAL_EXPERIENCE_MONTHS
+            total_acquis + duree >= min_total_experience_months
             or date.today().year - date_debut.year <= 3
         ) and random.random() < CURRENT_ROLE_OPEN_PROB
 
@@ -148,13 +150,13 @@ def build_experiences(
         else:
             mois_compteurs += experience["duration_months"]
 
-    if mois_compteurs < MIN_TOTAL_EXPERIENCE_MONTHS:
+    if mois_compteurs < min_total_experience_months:
         pays_cible = localisation_courante[2] if localisation_courante else home_country
         entreprise = _choisir_entreprise(industry, pays_cible)
         titres = JOB_TITLES_BY_INDUSTRY.get(industry, [])
         intitule = random.choice(titres) if titres else "Professional"
         date_debut = curseur_depart
-        besoin = MIN_TOTAL_EXPERIENCE_MONTHS - mois_compteurs
+        besoin = min_total_experience_months - mois_compteurs
         duree = max(12, min(48, besoin))
         date_fin = add_months(date_debut, duree)
         ville, region, pays = localisation_courante or (home_city, "", home_country)

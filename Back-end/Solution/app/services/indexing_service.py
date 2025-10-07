@@ -57,11 +57,15 @@ class IndexingService:
         texts = [p.aggregate_profile_text(pr) for pr in profiles]
         skills = [p.list_to_text(pr.get("skills", [])) for pr in profiles]
         industries = [p.list_to_text(pr.get("industries", [])) for pr in profiles]
+        edu_texts = [p.aggregate_education_text(pr) for pr in profiles]
+        exp_texts = [p.aggregate_experience_text(pr) for pr in profiles]
 
         # Embeddings
         e_texts = self.emb.encode(texts)
         e_skills = self.emb.encode(skills)
         e_inds = self.emb.encode(industries)
+        e_edu = self.emb.encode(edu_texts)
+        e_exp = self.emb.encode(exp_texts)
 
         # Ids (ordre aligné)
         ids = [pr["profile_id"] for pr in profiles]
@@ -70,8 +74,11 @@ class IndexingService:
         self.backend.build_view("profile_text", ids, e_texts)
         self.backend.build_view("skills", ids, e_skills)
         self.backend.build_view("industries", ids, e_inds)
+        # Vues additionnelles (non utilisées par défaut)
+        self.backend.build_view("education_text", ids, e_edu)
+        self.backend.build_view("experience_text", ids, e_exp)
         self.backend.save()
-        return {"profile_text": len(ids), "skills": len(ids), "industries": len(ids)}
+        return {"profile_text": len(ids), "skills": len(ids), "industries": len(ids), "education_text": len(ids), "experience_text": len(ids)}
 
     def search_multi(self, user_vecs: Dict[str, List[float]], top_k: int = 25) -> Dict[str, List[Tuple[str, float]]]:
         """
@@ -98,4 +105,3 @@ class IndexingService:
         for view, vec in user_vecs.items():
             res[view] = self.backend.search(view, vec, top_k)
         return res
-
