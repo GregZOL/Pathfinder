@@ -5,23 +5,75 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pathfinder — Evaluation de personnalite</title>
+  <meta name="theme-color" content="#FF713D" />
+  <link rel="icon" type="image/svg+xml" href="pathfinder-logo.svg" />
   <link rel="stylesheet" href="../globals.css">
   <!-- Lien vers le fichier CSS separe -->
   <link rel="stylesheet" href="Style.css">
 </head>
 <body>
   <div class="container">
-    <!-- ===== Header ===== -->
+    <!-- ===== Header / Hero ===== -->
     <header>
       <div class="brand">
-        <div class="logo" aria-hidden="true"></div>
+        <img src="pathfinder-logo.svg" alt="Pathfinder" class="brand-logo" width="64" height="64" />
         <div>
           <h1>Evaluation de personnalite Pathfinder</h1>
           <p class="lead">Une evaluation claire et actionnable pour comprendre vos preferences de travail et vos forces. Resultats immediats, lecture simple et restitution professionnelle.</p>
         </div>
       </div>
-      <button id="btnStart" class="btn primary" type="button">Commencer le test</button>
+      <div class="hero-ctas">
+        <button id="btnStart" class="btn primary" type="button">Commencer le test</button>
+        <a href="#intro" class="btn secondary" role="button">En savoir plus</a>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <ul class="hero-points">
+            <li>12 affirmations, moins de 2 minutes</li>
+            <li>4 axes : E/I · S/N · T/F · J/P</li>
+            <li>Restitution professionnelle, claire et exploitable</li>
+          </ul>
+        </div>
+        <div class="hero-media">
+          <img src="pathfinder-logo.svg" alt="Logo Pathfinder" class="hero-logo" width="220" height="220" />
+        </div>
+      </div>
     </header>
+
+    <!-- ===== Trusted / Social proof ===== -->
+    <section class="trusted card" aria-label="Confiance">
+      <div class="trusted-row">
+        <strong>Concu pour le recrutement et le coaching</strong>
+        <div class="trusted-stats">
+          <span class="pill" aria-hidden="true">Rapide</span>
+          <span class="pill" aria-hidden="true">Lisible</span>
+          <span class="pill" aria-hidden="true">Actionnable</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Features ===== -->
+    <section class="features" aria-labelledby="features-title">
+      <h2 id="features-title">Pourquoi choisir Pathfinder ?</h2>
+      <div class="grid cols-2 features-grid">
+        <article class="card feature-card">
+          <h3>Evaluation claire</h3>
+          <p>Un questionnaire concis qui mesure les preferences sur quatre axes complementaires, pour une lecture immediate.</p>
+        </article>
+        <article class="card feature-card">
+          <h3>Restitution actionnable</h3>
+          <p>Un type a 4 lettres et une description concrete. Des axes visibles pour faciliter le dialogue et la decision.</p>
+        </article>
+        <article class="card feature-card">
+          <h3>Respect des donnees</h3>
+          <p>Calcul local sur votre appareil. Vous controlez l’enregistrement et l’historique de vos resultats.</p>
+        </article>
+        <article class="card feature-card">
+          <h3>Methode transparente</h3>
+          <p>Questions originales, criteres explicites, logique de calcul compréhensible. Concu pour etre explique et partage.</p>
+        </article>
+      </div>
+    </section>
 
     <!-- ===== Intro ===== -->
     <section id="intro" class="card" aria-labelledby="intro-title">
