@@ -1,0 +1,13 @@
+[
+  {"title": "FastAPI Docs", "url": "https://fastapi.tiangolo.com/", "tags": ["backend", "python", "api"]},
+  {"title": "Full Stack Python", "url": "https://www.fullstackpython.com/", "tags": ["backend", "python"]},
+  {"title": "React Docs", "url": "https://react.dev/", "tags": ["frontend", "ui"]},
+  {"title": "CS Visualized", "url": "https://roadmap.sh/", "tags": ["tech", "career"]},
+  {"title": "SQL Tutorial", "url": "https://mode.com/sql-tutorial/", "tags": ["data", "sql"]},
+  {"title": "Pandas Docs", "url": "https://pandas.pydata.org/docs/", "tags": ["data", "python"]},
+  {"title": "UX Design Guide", "url": "https://www.nngroup.com/articles/", "tags": ["ux", "design"]},
+  {"title": "ML Guidebook", "url": "https://scikit-learn.org/stable/", "tags": ["ml", "python"]},
+  {"title": "DevOps Guide", "url": "https://12factor.net/", "tags": ["devops", "infra"]},
+  {"title": "CyberSec Learning", "url": "https://owasp.org/www-project-top-ten/", "tags": ["security", "web"]}
+]
+

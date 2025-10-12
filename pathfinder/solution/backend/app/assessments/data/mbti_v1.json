@@ -1,0 +1,32 @@
+[
+  {"id": "EI_1", "text": "Je me ressource au contact des autres."},
+  {"id": "EI_2", "text": "Je préfère travailler en groupe qu'en solo."},
+  {"id": "EI_3", "text": "Je parle avant de réfléchir longuement."},
+  {"id": "EI_4", "text": "Je me sens à l'aise dans des événements sociaux."},
+
+  {"id": "SN_1", "text": "Je fais confiance aux faits concrets et éprouvés."},
+  {"id": "SN_2", "text": "Je me concentre sur ce qui est observable maintenant."},
+  {"id": "SN_3", "text": "Je préfère des instructions détaillées et pratiques."},
+  {"id": "SN_4", "text": "Je valorise l'expérience plutôt que l'intuition."},
+
+  {"id": "TF_1", "text": "Je prends mes décisions de manière logique et rationnelle."},
+  {"id": "TF_2", "text": "Je priorise l'objectivité par rapport à l'harmonie."},
+  {"id": "TF_3", "text": "Je challenge facilement les idées des autres."},
+  {"id": "TF_4", "text": "Je préfère des critères clairs aux ressentis."},
+
+  {"id": "JP_1", "text": "J'aime planifier et organiser à l'avance."},
+  {"id": "JP_2", "text": "Je respecte les échéances et les routines."},
+  {"id": "JP_3", "text": "Je préfère une structure claire au quotidien."},
+  {"id": "JP_4", "text": "Je coche des tâches dans une to-do list."},
+
+  {"id": "EI_5", "text": "Je recherche l'énergie dans des environnements animés."},
+  {"id": "SN_5", "text": "Je décris les choses avec précision concrète."},
+  {"id": "TF_5", "text": "Je débat volontiers pour tester des idées."},
+  {"id": "JP_5", "text": "Je préfère terminer avant de commencer autre chose."},
+
+  {"id": "EI_6", "text": "Je me fais des contacts facilement."},
+  {"id": "SN_6", "text": "Je me fie à mes sens plus qu'aux intuitions."},
+  {"id": "TF_6", "text": "Je cherche la cohérence interne avant tout."},
+  {"id": "JP_6", "text": "Je fixe des objectifs à court terme."}
+]
+

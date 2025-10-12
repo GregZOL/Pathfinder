@@ -1,0 +1,5 @@
+[
+  {"occupation_id": 1, "steps": ["Maîtriser FastAPI", "Écrire 2 APIs", "Déployer sur un cloud"], "resources": ["docs.fastapi.tiangolo.com"]},
+  {"occupation_id": 3, "steps": ["Réviser SQL", "Construire un dashboard", "Documenter les KPIs"], "resources": ["mode.com/sql-tutorial"]}
+]
+

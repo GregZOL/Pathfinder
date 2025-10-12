@@ -1,0 +1,17 @@
+[
+  {"title": "Développeur Backend", "industry": "Tech", "skills": ["Python", "APIs", "SQL"], "softskills": ["logique", "autonomie"], "tags": ["backend", "web", "api"]},
+  {"title": "Développeur Frontend", "industry": "Tech", "skills": ["JavaScript", "React", "CSS"], "softskills": ["créativité", "rigueur"], "tags": ["frontend", "ui", "web"]},
+  {"title": "Data Analyst", "industry": "Data", "skills": ["SQL", "Excel", "Python"], "softskills": ["analyse", "communication"], "tags": ["data", "reporting", "bi"]},
+  {"title": "Data Scientist", "industry": "Data", "skills": ["Python", "ML", "Stats"], "softskills": ["abstraction", "curiosité"], "tags": ["ml", "science", "modèles"]},
+  {"title": "UX Designer", "industry": "Design", "skills": ["Figma", "UX", "Prototypage"], "softskills": ["empathie", "créativité"], "tags": ["ux", "ui", "design"]},
+  {"title": "Product Manager", "industry": "Produit", "skills": ["Roadmap", "Discovery", "Analytics"], "softskills": ["leadership", "communication"], "tags": ["produit", "pm", "stratégie"]},
+  {"title": "DevOps Engineer", "industry": "Tech", "skills": ["CI/CD", "Cloud", "Linux"], "softskills": ["rigueur", "fiabilité"], "tags": ["devops", "infra", "cloud"]},
+  {"title": "Administrateur Systèmes", "industry": "Tech", "skills": ["Linux", "Réseaux", "Scripting"], "softskills": ["rigueur", "réactivité"], "tags": ["système", "réseau", "it"]},
+  {"title": "Chef de Projet IT", "industry": "Tech", "skills": ["Gestion", "Planning", "Budget"], "softskills": ["organisation", "communication"], "tags": ["projet", "coordination", "it"]},
+  {"title": "Consultant Data", "industry": "Conseil", "skills": ["SQL", "BI", "Storytelling"], "softskills": ["écoute", "pédagogie"], "tags": ["data", "conseil", "bi"]},
+  {"title": "Ingénieur Sécurité", "industry": "Tech", "skills": ["Sécurité", "Audit", "SIEM"], "softskills": ["vigilance", "rigueur"], "tags": ["security", "pentest", "siem"]},
+  {"title": "Analyste Cyber", "industry": "Tech", "skills": ["SOC", "Détection", "Forensic"], "softskills": ["vigilance", "analyse"], "tags": ["cyber", "soc", "détection"]},
+  {"title": "Ingénieur IA", "industry": "Data", "skills": ["Python", "Deep Learning", "MLOps"], "softskills": ["curiosité", "abstraction"], "tags": ["ia", "deep", "mlops"]},
+  {"title": "Scientifique Données Junior", "industry": "Data", "skills": ["Python", "Stats", "Viz"], "softskills": ["analyse", "créativité"], "tags": ["data", "python", "viz"]}
+]
+
