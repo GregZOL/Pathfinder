@@ -1,0 +1,147 @@
+<!-- ============================================================= -->
+<!-- File: projet/site/Front-end/public/index.html                  -->
+<!-- Contenu : page d'accueil + démo 1-clic                         -->
+<!-- Dépendances : /src/style.css, /src/demo.js, test.html          -->
+<!-- Liens : consomme l'API backend (http://127.0.0.1:8000)         -->
+<!-- ============================================================= -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pathfinder — Evaluation de personnalité</title>
+  <meta name="theme-color" content="#FF713D" />
+  <link rel="icon" type="image/svg+xml" href="pathfinder-logo.svg" />
+  <link rel="stylesheet" href="/src/style.css" />
+  <script defer src="/src/demo.js"></script>
+</head>
+<body>
+  <div class="container">
+    <!-- ===== En-tête ===== -->
+    <header>
+      <div class="brand">
+        <img src="pathfinder-logo.svg" alt="Pathfinder" class="brand-logo" width="64" height="64" />
+        <div>
+          <h1>Evaluation de personnalité Pathfinder</h1>
+          <p class="lead">Une évaluation claire et actionnable pour comprendre vos préférences de travail et vos forces. Résultats immédiats, lecture simple et restitution professionnelle.</p>
+        </div>
+      </div>
+      <div class="hero-ctas">
+        <a id="btnStart" class="btn primary" href="test.html" role="button">Commencer le test</a>
+        <a href="#intro" class="btn secondary" role="button">En savoir plus</a>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <ul class="hero-points">
+            <li>12 affirmations, moins de 2 minutes</li>
+            <li>4 axes : E/I · S/N · T/F · J/P</li>
+            <li>Restitution professionnelle, claire et exploitable</li>
+          </ul>
+        </div>
+        <div class="hero-media">
+          <img src="pathfinder-logo.svg" alt="Logo Pathfinder" class="hero-logo" width="220" height="220" />
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== Confiance ===== -->
+    <section class="trusted card" aria-label="Confiance">
+      <div class="trusted-row">
+        <strong>Conçu pour le recrutement et le coaching</strong>
+        <div class="trusted-stats">
+          <span class="pill" aria-hidden="true">Rapide</span>
+          <span class="pill" aria-hidden="true">Lisible</span>
+          <span class="pill" aria-hidden="true">Actionnable</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Pourquoi ===== -->
+    <section class="features" aria-labelledby="features-title">
+      <h2 id="features-title">Pourquoi choisir Pathfinder ?</h2>
+      <div class="grid cols-2 features-grid">
+        <article class="card feature-card">
+          <h3>Évaluation claire</h3>
+          <p>Un questionnaire concis qui mesure les préférences sur quatre axes complémentaires, pour une lecture immédiate.</p>
+        </article>
+        <article class="card feature-card">
+          <h3>Restitution actionnable</h3>
+          <p>Un type à 4 lettres et une description concrète. Des axes visibles pour faciliter le dialogue et la décision.</p>
+        </article>
+        <article class="card feature-card">
+          <h3>Respect des données</h3>
+          <p>Calcul local sur votre appareil. Vous contrôlez l’enregistrement et l’historique de vos résultats.</p>
+        </article>
+        <article class="card feature-card">
+          <h3>Méthode transparente</h3>
+          <p>Questions originales, critères explicites, logique de calcul compréhensible. Conçu pour être expliqué et partagé.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Démo 1-clic ===== -->
+    <section id="demo" class="card" aria-labelledby="demo-title">
+      <h2 id="demo-title">Démo 1‑clic</h2>
+      <p class="lead">Lance un parcours complet: inscription, test, paiement, recommandations, analyse et plan. Fonctionne aussi hors‑ligne avec des résultats factices.</p>
+      <div id="demoAlert" class="card" style="display:none; background:#7f1d1d; color:#fecaca; padding:8px; border-radius:8px; margin-bottom:12px"></div>
+
+      <div class="grid cols-2" style="gap:16px; align-items:flex-start;">
+        <div>
+          <div class="flex items-center justify-between gap-12 flex-wrap mb-12">
+            <strong>Progression</strong>
+            <div class="progress" style="flex:1 1 200px"><div id="demoBar"></div></div>
+            <span id="demoPct" aria-live="polite">0%</span>
+          </div>
+
+          <div class="flex gap-12 mb-12 flex-wrap">
+            <button id="btnOneClick" class="btn primary">Lancer la démo</button>
+            <button id="btnClear" class="btn secondary" type="button">Effacer</button>
+            <button id="btnCopyPlan" class="btn secondary" type="button" title="Copier le plan dans le presse‑papiers">Copier le plan</button>
+            <button id="btnDownloadPlan" class="btn secondary" type="button" title="Télécharger en .md">Télécharger .md</button>
+          </div>
+
+          <details class="mb-12">
+            <summary>Options (facultatif)</summary>
+            <label for="backendUrl" class="sr-only">URL backend</label>
+            <input id="backendUrl" class="input" type="url" placeholder="http://127.0.0.1:8000" style="width:100%" />
+          </details>
+
+          <div id="demoLog" class="card" style="min-height:64px; padding:12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; white-space: pre-wrap;"></div>
+          <details class="mt-12">
+            <summary>Détails (JSON)</summary>
+            <pre id="demoDetails" style="min-height:120px; padding:12px; background:#0f172a; color:#e2e8f0; overflow:auto; border-radius:8px;"></pre>
+          </details>
+        </div>
+        <div>
+          <h3>Plan généré</h3>
+          <pre id="demoPlan" style="min-height:240px; padding:12px; background:#0f172a; color:#e2e8f0; overflow:auto; border-radius:8px;"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Mode hors-ligne ===== -->
+    <section id="offline" class="card" aria-labelledby="offline-title">
+      <h2 id="offline-title">Mode hors-ligne</h2>
+      <p>Sans connexion au backend, la démo affiche automatiquement un scénario factice pour valider l’interface.</p>
+      <ul>
+        <li>Données simulées (profil, recommandations, plan).</li>
+        <li>Plan Markdown copiable ou téléchargeable.</li>
+        <li>Bloc “Détails (JSON)” pour vérifier la structure renvoyée.</li>
+      </ul>
+    </section>
+
+    <!-- ===== Intro ===== -->
+    <section id="intro" class="card" aria-labelledby="intro-title">
+      <h2 id="intro-title">Comment ça marche ?</h2>
+      <ol>
+        <li>Répondez à 12 affirmations (1 = pas du tout d’accord, 5 = tout à fait).</li>
+        <li>Nous calculons 4 axes : Extraversion/Introversion, Sensation/Intuition, Pensée/Sentiment, Jugement/Perception.</li>
+        <li>Vous obtenez un type à 4 lettres (ex : <span class="pill">ENFP</span>) et une description.</li>
+      </ol>
+      <p class="lead">Conçu pour le recrutement, le développement et le coaching. Données traitées localement pour une expérience fluide et confidentielle.</p>
+    </section>
+
+    <p class="footer">© 2025 Pathfinder — Tous droits réservés. Mentions légales • Confidentialité.</p>
+  </div>
+</body>
+</html>

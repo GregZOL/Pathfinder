@@ -1,0 +1,41 @@
+[
+  {
+    "profile_id": "sample-001",
+    "headline": "Étudiant passionné de data et python",
+    "experiences": [
+      {"company": "Projet perso", "title": "Analyste junior", "industry": "Data", "description": "Dashboard sur données publiques"}
+    ],
+    "skills": ["python", "sql", "excel"],
+    "education": [
+      {"school": "Université X", "degree": "Licence Informatique", "degree_type": "Bac+3", "duration_years": 3}
+    ],
+    "industries": ["Data"],
+    "languages": [{"language": "Français", "level": "C2"}]
+  },
+  {
+    "profile_id": "sample-002",
+    "headline": "Développeur web front curieux",
+    "experiences": [
+      {"company": "Association", "title": "Frontend dev", "industry": "Tech", "description": "Site vitrine"}
+    ],
+    "skills": ["javascript", "react", "css"],
+    "education": [
+      {"school": "École Y", "degree": "Bachelor Web", "degree_type": "Bac+3", "duration_years": 3}
+    ],
+    "industries": ["Tech"],
+    "languages": [{"language": "Anglais", "level": "B2"}]
+  },
+  {
+    "profile_id": "sample-003",
+    "headline": "Designer produit orienté utilisateur",
+    "experiences": [
+      {"company": "Startup Z", "title": "UX Designer", "industry": "Produit", "description": "Refonte onboarding"}
+    ],
+    "skills": ["figma", "ux research", "prototypage"],
+    "education": [
+      {"school": "École Design A", "degree": "Master UX", "degree_type": "Bac+5", "duration_years": 2}
+    ],
+    "industries": ["Design"],
+    "languages": [{"language": "Anglais", "level": "C1"}]
+  }
+]

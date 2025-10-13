@@ -1,0 +1,77 @@
+<!-- ============================================================= -->
+<!-- File: projet/site/Front-end/public/test.html                   -->
+<!-- Contenu : questionnaire MBTI et restitution locale             -->
+<!-- Dépendances : /src/style.css, /src/questions.js                -->
+<!-- Liens : utilise localStorage + redirige vers index.html        -->
+<!-- ============================================================= -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pathfinder — Test de personnalité</title>
+  <meta name="theme-color" content="#FF713D" />
+  <link rel="icon" type="image/svg+xml" href="pathfinder-logo.svg" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <a href="index.html" aria-label="Accueil">
+          <img src="pathfinder-logo.svg" alt="Pathfinder" class="brand-logo" width="48" height="48" />
+        </a>
+        <div>
+          <h1>Test Pathfinder</h1>
+          <p class="lead">Répondez aux questions, voyez votre résultat instantanément.</p>
+        </div>
+      </div>
+      <div class="hero-ctas">
+        <a href="index.html" class="btn secondary" role="button">← Retour à l'accueil</a>
+      </div>
+    </header>
+
+    <section id="quiz" aria-labelledby="quiz-title">
+      <div class="card mb-16">
+        <div class="flex items-center justify-between gap-12 flex-wrap">
+          <strong id="quiz-title">Progression</strong>
+          <div class="progress" style="flex:1 1 300px"><div id="bar"></div></div>
+          <span id="pct" aria-live="polite">0%</span>
+        </div>
+      </div>
+
+      <form id="form" class="grid" novalidate>
+        <!-- Questions injectées via /src/questions.js -->
+      </form>
+
+      <div class="flex justify-end gap-12 mt-16">
+        <button id="btnReset" type="button" class="btn secondary">Réinitialiser</button>
+        <button id="btnAutoFill" type="button" class="btn secondary" title="Remplir aléatoirement">Remplir aléatoirement</button>
+        <button id="btnSubmit" type="submit" class="btn primary" form="form" disabled>Voir mon résultat</button>
+      </div>
+    </section>
+
+    <section id="result" class="hidden" aria-labelledby="result-title">
+      <div class="card">
+        <h2 id="result-title">Votre résultat</h2>
+        <p id="typeLine" class="result-chip" aria-live="polite"></p>
+        <p id="desc"></p>
+        <div id="facet" class="mt-16"></div>
+        <div class="flex gap-12 flex-wrap mt-16">
+          <button id="btnAgain" class="btn secondary" type="button">Recommencer</button>
+          <button id="btnSave" class="btn primary" type="button" title="Enregistrer sur cet appareil">Enregistrer</button>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <h3>Historique sur cet appareil</h3>
+        <ul id="history" style="margin:0;padding-left:18px"></ul>
+      </div>
+    </section>
+
+    <p class="footer">© 2025 Pathfinder — Tous droits réservés. Mentions légales • Confidentialité.</p>
+  </div>
+
+  <script src="/src/questions.js"></script>
+</body>
+</html>

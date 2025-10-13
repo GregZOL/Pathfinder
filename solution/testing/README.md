@@ -21,7 +21,7 @@ Tests
 - `make test`
 
 Integration samples
-- A small sample of profiles is provided at `solution/testing/data/profiles_sample.json` (for custom tooling or demos).
+- Sample profiles are located under `projet/base-de-donnee/output/profiles/` (e.g. `profiles_sample.json`).
 
 Notes
-- The backend uses SQLite by default (`solution/backend/pathfinder.db`). Delete it with `make clean` to reset.
+- The backend uses SQLite by default (`projet/site/Back-end/pathfinder.db`, créé automatiquement). `make clean` supprime également `./pathfinder.db` généré lors des tests.
