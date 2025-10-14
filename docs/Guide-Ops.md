@@ -12,6 +12,8 @@ make fe       # lance le front (http://127.0.0.1:8080/public/index.html)
 
 ```bash
 make test       # backend + solution/App
+make e2e        # end-to-end tests only (pytest e2e)
+make demo-e2e   # live demo flow against the running API
 make doctor     # vérifications rapides (python, deps, API up)
 ```
 

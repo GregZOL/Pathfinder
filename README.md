@@ -28,6 +28,8 @@ make setup          # installe les dépendances backend
 make dev            # lance l'API (http://127.0.0.1:8000)
 make fe             # sert le front (http://127.0.0.1:8080/public/index.html)
 make test           # tests backend + solution/App
+make e2e            # tests e2e (pytest e2e)
+make demo-e2e       # démo e2e contre l'API live
 make generate-data  # génère des profils factices (NUM/SEED paramétrables)
 make doctor         # diagnostic rapide (python, deps, API)
 ```
